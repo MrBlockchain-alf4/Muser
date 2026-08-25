@@ -265,6 +265,24 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
+  /* ── MOBILE RESPONSIVE STYLES ── */
+  (function(){
+    const s = document.createElement('style');
+    s.textContent = `
+      @media(max-width:600px){
+        #pm-cb-root{bottom:16px !important;right:16px !important;}
+        #pm-cb-panel{
+          position:fixed !important;
+          width:100% !important;max-width:100% !important;
+          left:0 !important;right:0 !important;bottom:0 !important;
+          height:85vh !important;
+          border-radius:20px 20px 0 0 !important;
+        }
+      }
+    `;
+    document.head.appendChild(s);
+  })();
+
   /* ── BUILD UI ── */
   const root = el('div', `position:fixed;bottom:24px;right:24px;z-index:9000;font-family:'DM Sans',system-ui,sans-serif;`);
   root.id = 'pm-cb-root';
@@ -277,6 +295,7 @@
     `border:1px solid ${G.border};` +
     `position:absolute;bottom:72px;right:0;`
   );
+  panel.id = 'pm-cb-panel';
 
   /* header */
   const header = el('div',
